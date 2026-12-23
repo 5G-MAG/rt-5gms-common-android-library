@@ -36,7 +36,9 @@ data class ServiceAccessInformation(
 
 @Parcelize
 data class StreamingAccess(
-    val entryPoints: ArrayList<EntryPoint>?
+    val entryPoints: ArrayList<EntryPoint>?,
+    /** the external service identifier of the MBS User Service, 0..1 (table 9.2.3.1-1) */
+    val mbsExternalServiceIdentifier: String? = null
 ) : Parcelable
 
 /** rtcClientConfiguration of table 9.2.3.1-1: the STUN, TURN and SWAP service endpoints of an RTC session, each list 0..1 */

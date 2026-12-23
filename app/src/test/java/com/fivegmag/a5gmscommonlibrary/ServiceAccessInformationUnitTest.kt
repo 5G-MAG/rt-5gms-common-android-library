@@ -142,4 +142,24 @@ class ServiceAccessInformationUnitTest {
         assertNull(empty.rtcClientConfiguration!!.turnEndpoints)
         assertNull(empty.rtcClientConfiguration!!.swapEndpoints)
     }
+
+    // table 9.2.3.1-1 (streamingAccess): the external service identifier of the MBS User Service, 0..1
+    @Test
+    fun casef29a87b54ffb_theMbsExternalServiceIdentifierOfTheStreamingAccessIsKept() {
+        val sai = Gson().fromJson(
+            """{"provisioningSessionId":"p","provisioningSessionType":"MS_DOWNLINK","locationReporting":false,
+                "streamingAccess":{"entryPoints":[],"mbsExternalServiceIdentifier":"com.example.s"}}""",
+            ServiceAccessInformation::class.java
+        )
+        assertEquals("com.example.s", sai.streamingAccess!!.mbsExternalServiceIdentifier)
+    }
+
+    @Test
+    fun casef29a87b54ffb_theMbsExternalServiceIdentifierMayBeAbsent() {
+        val sai = Gson().fromJson(
+            """{"provisioningSessionId":"p","provisioningSessionType":"MS_DOWNLINK","streamingAccess":{"entryPoints":[]}}""",
+            ServiceAccessInformation::class.java
+        )
+        assertNull(sai.streamingAccess!!.mbsExternalServiceIdentifier)
+    }
 }
