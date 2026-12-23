@@ -298,6 +298,18 @@ object SessionHandlerBundleKeys {
     // Clause 11.4: the input parameter componentReference (tables 11.4.1.1-1, 11.4.1.2-1) and the payloads of the events (tables 11.4.2-2, 11.4.2-3)
     const val COMPONENT_REFERENCE = "componentReference"
     const val RECOMMENDATION_SOURCE = "recommendationSource"
+
+    // MEDIA_PLAYER_NOTIFICATION (TS 26.512 V19.3.0 clause 13.2.5): besides EVENT, MEDIA_DELIVERY_SESSION_IDENTIFIER and ERROR_REASON, the payload of the
+    // events of table 13.2.5-1 (the Service Operation Point of OPERATION_POINT_CHANGED is SERVICE_OPERATION_POINT_REFERENCE)
+    const val MEDIA_TYPE = "mediaType"
+    const val TIME_BEFORE_PLAYBACK_MS = "timeBeforePlaybackMs"
+    const val METRIC_IDENTIFIER = "metricIdentifier"
+    const val UNMET_PARAMETERS = "unmetParameters"
+
+    // The transport connection status information of TRANSPORT_CONNECTION_STATUS_CHANGED (table 13.2.6-3)
+    const val COMPONENT_IDS = "componentIds"
+    const val TRANSPORT_PROTOCOL = "transportProtocol"
+    const val NUMBER_OF_ACTIVE_PATHS = "numberOfActivePaths"
 }
 
 // The source of a bit rate recommendation (table 11.4.2-2): this Media Session Handler obtains it from the Media AF; the UE modem is the other source

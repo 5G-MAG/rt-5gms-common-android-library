@@ -199,6 +199,21 @@ class SessionHandlerApiConstantsUnitTest {
         assertEquals(setOf("live", "vod"), modes.toSet())
     }
 
+    // The payload of the notification message is named as the specification names it: table 13.2.6-3 for the transport connection status, table
+    // 13.2.5-1 for the rest
+    @Test
+    fun case_4cab501c778e_90dd7e47ac56_thePayloadOfTheMediaPlayerNotificationIsNamedAsInTheSpecification() {
+        assertEquals("componentIds", SessionHandlerBundleKeys.COMPONENT_IDS)
+        assertEquals("transportProtocol", SessionHandlerBundleKeys.TRANSPORT_PROTOCOL)
+        assertEquals("numberOfActivePaths", SessionHandlerBundleKeys.NUMBER_OF_ACTIVE_PATHS)
+        assertEquals("mediaType", SessionHandlerBundleKeys.MEDIA_TYPE)
+        assertEquals("timeBeforePlaybackMs", SessionHandlerBundleKeys.TIME_BEFORE_PLAYBACK_MS)
+        assertEquals("metricIdentifier", SessionHandlerBundleKeys.METRIC_IDENTIFIER)
+        assertEquals("unmetParameters", SessionHandlerBundleKeys.UNMET_PARAMETERS)
+        val keys = SessionHandlerBundleKeys::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
+        assertEquals(keys.size, keys.toSet().size)
+    }
+
     // The notifications of the Media Player reach the Media Session Handler at M11d as one message (TS 26.512 V19.3.0 clause 13.2.5); its number is
     // not one of the session handler messages
     @Test
