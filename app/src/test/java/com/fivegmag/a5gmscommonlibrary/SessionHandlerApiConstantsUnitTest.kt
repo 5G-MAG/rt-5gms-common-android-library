@@ -2,13 +2,17 @@ package com.fivegmag.a5gmscommonlibrary
 
 import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerCapabilities
 import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerErrorReasons
+import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerMediaTypes
+import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerMessageTypes
 import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerNotificationEvents
 import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerStates
 import com.fivegmag.a5gmscommonlibrary.helpers.SessionHandlerBundleKeys
 import com.fivegmag.a5gmscommonlibrary.helpers.SessionHandlerEvents
+import com.fivegmag.a5gmscommonlibrary.helpers.ServiceOperationPointModes
 import com.fivegmag.a5gmscommonlibrary.helpers.SessionHandlerMessageTypes
 import com.fivegmag.a5gmscommonlibrary.helpers.SessionHandlingStates
 import com.fivegmag.a5gmscommonlibrary.helpers.StatusInformation
+import com.fivegmag.a5gmscommonlibrary.helpers.TransportProtocols
 import com.fivegmag.a5gmscommonlibrary.helpers.UserAgentTokens
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -143,17 +147,23 @@ class SessionHandlerApiConstantsUnitTest {
 
     // Tables 13.2.5-1 and 13.2.5-2: the names of the notification events and of the error reasons
     @Test
-    fun theMediaPlayerNotificationsAndErrorReasonsAreNamedAsInTable13_2_5() {
+    fun case_4cab501c778e_eea760fc1335_theMediaPlayerNotificationsAndErrorReasonsAreNamedAsInTable13_2_5() {
         val events = MediaPlayerNotificationEvents::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
         assertEquals(
-            setOf("CAN_PLAY", "MANIFEST_LOADED", "PLAYBACK_ENDED", "PLAYBACK_ERROR", "PLAYBACK_PAUSED", "PLAYBACK_PLAYING", "PLAYBACK_SEEKED", "PLAYBACK_SEEKING", "PLAYBACK_STARTED", "PLAYBACK_WAITING"),
+            setOf(
+                "AST_IN_FUTURE", "AVAILABLE_MEDIA_CHANGED", "BUFFER_EMPTY", "BUFFER_LOADED", "CAN_PLAY", "CMCD_DATA_GENERATED", "MANIFEST_LOADED",
+                "METRIC_ADDED", "METRIC_CHANGED", "METRIC_UPDATED", "METRICS_CHANGED", "OPERATION_POINT_CHANGED", "PLAYBACK_ENDED", "PLAYBACK_ERROR",
+                "PLAYBACK_PAUSED", "PLAYBACK_PLAYING", "PLAYBACK_SEEKED", "PLAYBACK_SEEKING", "PLAYBACK_STALLED", "PLAYBACK_STARTED", "PLAYBACK_WAITING",
+                "SERVICE_DESCRIPTION_SELECTED", "SERVICE_DESCRIPTION_CHANGED", "SERVICE_DESCRIPTION_VIOLATED", "SOURCE_INITIALIZED",
+                "DOWNLOAD_STARTED", "DOWNLOAD_COMPLETED", "DOWNLOAD_ERROR", "TRANSPORT_CONNECTION_STATUS_CHANGED"
+            ),
             events.toSet()
         )
         val reasons = MediaPlayerErrorReasons::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
         assertEquals(
             setOf(
                 "ERROR_MEDIA_ENTRY_NOT_FOUND", "ERROR_CONTENT_NOT_FOUND", "ERROR_MEDIA_PLAYBACK", "ERROR_INVALID_MEDIA_ENTRY", "ERROR_INACCESSIBLE_MEDIA_TIME",
-                "ERROR_UNSUPPORTED_PROFILE"
+                "ERROR_UNSUPPORTED_PROFILE", "ERROR_DOWNLOAD_DEADLINE_MISSED", "ERROR_UNSUPPORTED_METRICS_SCHEME"
             ),
             reasons.toSet()
         )
@@ -163,5 +173,39 @@ class SessionHandlerApiConstantsUnitTest {
     @Test
     fun aChangeOfTheServiceOperationPointHasAMessage() {
         assertEquals(47, SessionHandlerMessageTypes.OPERATION_POINT_CHANGED)
+    }
+
+    // TS 26.512 V19.3.0 table 13.2.6-1: all thirteen parameters of the dynamic status information are named
+    @Test
+    fun case_9188a682b348_allTheStatusInformationOfTable13_2_6_1IsNamed() {
+        val names = StatusInformation::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
+        assertEquals(
+            setOf(
+                "state", "averageThroughput", "bufferLength", "liveLatency", "mediaSetting", "mediaTime", "playbackRate", "availableServiceDescriptions",
+                "availableMediaOptions", "serviceOperationPoints", "operativeServiceOperationPoint", "pathmetrics", "transportConnectionStatuses"
+            ),
+            names.toSet()
+        )
+    }
+
+    // TS 26.512 V19.3.0 table 13.2.6-4: the transport protocols of a transport connection, and the media types of tables 13.2.5-1 and 13.2.6-1
+    @Test
+    fun case_4cab501c778e_90dd7e47ac56_theTransportProtocolsAndTheMediaTypesAreNamedAsInTheSpecification() {
+        val protocols = TransportProtocols::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
+        assertEquals(setOf("TRANSPORT_PROTOCOL_TCP", "TRANSPORT_PROTOCOL_QUIC", "TRANSPORT_PROTOCOL_MPTCP", "TRANSPORT_PROTOCOL_MPQUIC"), protocols.toSet())
+        val mediaTypes = MediaPlayerMediaTypes::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
+        assertEquals(setOf("video", "audio", "subtitle", "all"), mediaTypes.toSet())
+        val modes = ServiceOperationPointModes::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
+        assertEquals(setOf("live", "vod"), modes.toSet())
+    }
+
+    // The notifications of the Media Player reach the Media Session Handler at M11d as one message (TS 26.512 V19.3.0 clause 13.2.5); its number is
+    // not one of the session handler messages
+    @Test
+    fun case_4cab501c778e_eea760fc1335_theMediaPlayerNotificationMessageHasANumberOfItsOwn() {
+        assertEquals(60, MediaPlayerMessageTypes.MEDIA_PLAYER_NOTIFICATION)
+        val sessionHandlerNumbers = SessionHandlerMessageTypes::class.java.declaredFields
+            .filter { it.type == Int::class.javaPrimitiveType }.map { it.getInt(null) }
+        assertEquals(false, sessionHandlerNumbers.contains(MediaPlayerMessageTypes.MEDIA_PLAYER_NOTIFICATION))
     }
 }

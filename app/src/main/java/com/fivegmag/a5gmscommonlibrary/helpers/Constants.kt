@@ -17,6 +17,35 @@ object StatusInformation {
     const val LIVE_LATENCY = "liveLatency"
     const val MEDIA_TIME = "mediaTime"
     const val PLAYBACK_RATE = "playbackRate"
+    const val MEDIA_SETTING = "mediaSetting"
+    const val AVAILABLE_SERVICE_DESCRIPTIONS = "availableServiceDescriptions"
+    const val AVAILABLE_MEDIA_OPTIONS = "availableMediaOptions"
+    const val SERVICE_OPERATION_POINTS = "serviceOperationPoints"
+    const val OPERATIVE_SERVICE_OPERATION_POINT = "operativeServiceOperationPoint"
+    const val PATH_METRICS = "pathmetrics"
+    const val TRANSPORT_CONNECTION_STATUSES = "transportConnectionStatuses"
+}
+
+// the media types of the notification events (table 13.2.5-1) and of the status information (table 13.2.6-1) of the Media Player
+object MediaPlayerMediaTypes {
+    const val VIDEO = "video"
+    const val AUDIO = "audio"
+    const val SUBTITLE = "subtitle"
+    const val ALL = "all"
+}
+
+// the operation modes of a Service Operation Point of the Media Player (TS 26.512 V19.3.0 table 13.2.6-2)
+object ServiceOperationPointModes {
+    const val LIVE = "live"
+    const val VOD = "vod"
+}
+
+// the transport protocols of a transport connection at M4d (TS 26.512 V19.3.0 table 13.2.6-4)
+object TransportProtocols {
+    const val TCP = "TRANSPORT_PROTOCOL_TCP"
+    const val QUIC = "TRANSPORT_PROTOCOL_QUIC"
+    const val MPTCP = "TRANSPORT_PROTOCOL_MPTCP"
+    const val MPQUIC = "TRANSPORT_PROTOCOL_MPQUIC"
 }
 
 // the states of the Media Player of TS 26.512 V19.3.0 table 13.2.2-1
@@ -30,21 +59,47 @@ object MediaPlayerStates {
     const val PAUSED = "PAUSED"
 }
 
-// the notification events of the Media Player that the library gives (TS 26.512 V19.3.0 table 13.2.5-1)
+// the notification events of the Media Player (TS 26.512 V19.3.0 table 13.2.5-1)
 object MediaPlayerNotificationEvents {
+    const val AST_IN_FUTURE = "AST_IN_FUTURE"
+    const val AVAILABLE_MEDIA_CHANGED = "AVAILABLE_MEDIA_CHANGED"
+    const val BUFFER_EMPTY = "BUFFER_EMPTY"
+    const val BUFFER_LOADED = "BUFFER_LOADED"
     const val CAN_PLAY = "CAN_PLAY"
+    const val CMCD_DATA_GENERATED = "CMCD_DATA_GENERATED"
     const val MANIFEST_LOADED = "MANIFEST_LOADED"
+    const val METRIC_ADDED = "METRIC_ADDED"
+    const val METRIC_CHANGED = "METRIC_CHANGED"
+    const val METRIC_UPDATED = "METRIC_UPDATED"
+    const val METRICS_CHANGED = "METRICS_CHANGED"
+    const val OPERATION_POINT_CHANGED = "OPERATION_POINT_CHANGED"
     const val PLAYBACK_ENDED = "PLAYBACK_ENDED"
     const val PLAYBACK_ERROR = "PLAYBACK_ERROR"
     const val PLAYBACK_PAUSED = "PLAYBACK_PAUSED"
     const val PLAYBACK_PLAYING = "PLAYBACK_PLAYING"
     const val PLAYBACK_SEEKED = "PLAYBACK_SEEKED"
     const val PLAYBACK_SEEKING = "PLAYBACK_SEEKING"
+    const val PLAYBACK_STALLED = "PLAYBACK_STALLED"
     const val PLAYBACK_STARTED = "PLAYBACK_STARTED"
     const val PLAYBACK_WAITING = "PLAYBACK_WAITING"
+    const val SERVICE_DESCRIPTION_SELECTED = "SERVICE_DESCRIPTION_SELECTED"
+    const val SERVICE_DESCRIPTION_CHANGED = "SERVICE_DESCRIPTION_CHANGED"
+    const val SERVICE_DESCRIPTION_VIOLATED = "SERVICE_DESCRIPTION_VIOLATED"
+    const val SOURCE_INITIALIZED = "SOURCE_INITIALIZED"
+    const val DOWNLOAD_STARTED = "DOWNLOAD_STARTED"
+    const val DOWNLOAD_COMPLETED = "DOWNLOAD_COMPLETED"
+    const val DOWNLOAD_ERROR = "DOWNLOAD_ERROR"
+    const val TRANSPORT_CONNECTION_STATUS_CHANGED = "TRANSPORT_CONNECTION_STATUS_CHANGED"
 }
 
-// the error reasons of PLAYBACK_ERROR (TS 26.512 V19.3.0 table 13.2.5-2)
+// The Media Stream Handler tells the Media Session Handler a notification event of the Media Player at M11d (TS 26.512 V19.3.0 clause 13.2.5): the
+// bundle has the media delivery session identifier and the event (SessionHandlerBundleKeys.EVENT), and the payload that the event has. The number
+// is outside the range of SessionHandlerMessageTypes, which other changes extend.
+object MediaPlayerMessageTypes {
+    const val MEDIA_PLAYER_NOTIFICATION = 60
+}
+
+// the error reasons of PLAYBACK_ERROR and DOWNLOAD_ERROR (TS 26.512 V19.3.0 table 13.2.5-2)
 object MediaPlayerErrorReasons {
     const val ERROR_MEDIA_ENTRY_NOT_FOUND = "ERROR_MEDIA_ENTRY_NOT_FOUND"
     const val ERROR_CONTENT_NOT_FOUND = "ERROR_CONTENT_NOT_FOUND"
@@ -52,6 +107,8 @@ object MediaPlayerErrorReasons {
     const val ERROR_INVALID_MEDIA_ENTRY = "ERROR_INVALID_MEDIA_ENTRY"
     const val ERROR_INACCESSIBLE_MEDIA_TIME = "ERROR_INACCESSIBLE_MEDIA_TIME"
     const val ERROR_UNSUPPORTED_PROFILE = "ERROR_UNSUPPORTED_PROFILE"
+    const val ERROR_DOWNLOAD_DEADLINE_MISSED = "ERROR_DOWNLOAD_DEADLINE_MISSED"
+    const val ERROR_UNSUPPORTED_METRICS_SCHEME = "ERROR_UNSUPPORTED_METRICS_SCHEME"
 }
 
 object PlayerStates {
