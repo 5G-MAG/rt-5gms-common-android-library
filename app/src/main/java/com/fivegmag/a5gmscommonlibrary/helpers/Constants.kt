@@ -147,6 +147,11 @@ object SessionHandlerMessageTypes {
     // session identifier, the external reference of the new Service Operation Point in SERVICE_OPERATION_POINT_REFERENCE and, as the target QoS
     // parameters of clause 5.4.3, TARGET_DOWNLINK_BIT_RATE and TARGET_UPLINK_BIT_RATE
     const val OPERATION_POINT_CHANGED = 47
+
+    // The Media Session Handler deletes the metrics collection job of a metrics reporting configuration of the Media Stream Handler when the media
+    // delivery session is finished (TS 26.510 V19.2.0 clause 5.6.3, TS 26.512 V19.3.0 clause 4.9.2); the bundle has the configuration identifier
+    // that names the job in METRICS_REPORTING_CONFIGURATION_ID. The number leaves 48 and 49 free for messages that are added at the same time.
+    const val DESTROY_METRICS_COLLECTION_JOB = 50
 }
 
 // Table 11.2.3-1: sessionHandlingState

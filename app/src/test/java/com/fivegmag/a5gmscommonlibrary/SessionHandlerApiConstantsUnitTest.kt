@@ -97,6 +97,15 @@ class SessionHandlerApiConstantsUnitTest {
         assertEquals("cmcdConfigurations", SessionHandlerBundleKeys.CMCD_CONFIGURATIONS)
     }
 
+    // TS 26.510 V19.2.0 clause 5.6.3 and TS 26.512 V19.3.0 clause 4.9.2: the Media Session Handler deletes the metrics collection job when the
+    // media delivery session is finished; the job is named by the metrics reporting configuration identifier that the Media Session Handler gave
+    // (cases d58859a2de07 and 707d52791c38)
+    @Test
+    fun case_d58859a2de07_707d52791c38_theDestroyOfAMetricsCollectionJobHasItsOwnMessage() {
+        assertEquals(50, SessionHandlerMessageTypes.DESTROY_METRICS_COLLECTION_JOB)
+        assertEquals("metricsReportingConfigurationId", SessionHandlerBundleKeys.METRICS_REPORTING_CONFIGURATION_ID)
+    }
+
     // TS 26.512 V19.3.0 table 13.2.4-2: the names of the capabilities are those of the specification; the interrogation has a message and a reply
     @Test
     fun theCapabilitiesAreNamedAsInTable13_2_4_2() {
