@@ -29,12 +29,37 @@ data class ServiceAccessInformation(
     @SerializedName("notificationURL", alternate = ["notficationURL"])
     val notificationURL: String? = null,
     val dynamicPolicyInvocationConfiguration: DynamicPolicyInvocationConfiguration? = null,
-    val networkAssistanceConfiguration: NetworkAssistanceConfiguration? = null
+    val networkAssistanceConfiguration: NetworkAssistanceConfiguration? = null,
+    // 0..1 in table 9.2.3.1-1 of TS 26.510 V19.2.0: present if real-time media communication (RTC) is provisioned
+    val rtcClientConfiguration: RtcClientConfiguration? = null
 ) : Parcelable
 
 @Parcelize
 data class StreamingAccess(
     val entryPoints: ArrayList<EntryPoint>?
+) : Parcelable
+
+/** rtcClientConfiguration of table 9.2.3.1-1: the STUN, TURN and SWAP service endpoints of an RTC session, each list 0..1 */
+@Parcelize
+data class RtcClientConfiguration(
+    val stunEndpoints: ArrayList<ClientServiceEndpointAccessParameters>? = null,
+    val turnEndpoints: ArrayList<ClientServiceEndpointAccessParameters>? = null,
+    val swapEndpoints: ArrayList<ClientServiceEndpointAccessParameters>? = null
+) : Parcelable
+
+/** ClientServiceEndpointAccessParameters of table 9.2.3.2-1: the domain name, the listening ports (at least one) and the credentials (0..1) of a service endpoint */
+@Parcelize
+data class ClientServiceEndpointAccessParameters(
+    val domainName: String,
+    val portNumbers: ArrayList<Int>,
+    val credentials: ServiceEndpointCredentials? = null
+) : Parcelable
+
+/** The credentials of table 9.2.3.2-1 to present to a service endpoint: a user name and its passphrase */
+@Parcelize
+data class ServiceEndpointCredentials(
+    val username: String,
+    val passphrase: String
 ) : Parcelable
 
 @Parcelize

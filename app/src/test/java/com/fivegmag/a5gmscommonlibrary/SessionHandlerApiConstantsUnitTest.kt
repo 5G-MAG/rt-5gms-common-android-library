@@ -42,6 +42,13 @@ class SessionHandlerApiConstantsUnitTest {
         assertEquals("ERROR_METRICS_REPORTING", SessionHandlerEvents.Error.ERROR_METRICS_REPORTING)
     }
 
+    // TS 26.510 V19.2.0 table 11.2.3-2: the event of an update of the RTC Client configuration, with the key of its payload
+    @Test
+    fun case14c318c476ac_theRtcClientConfigurationEventIsNamedAsTheTable() {
+        assertEquals("RTC_CLIENT_CONFIGURATION_UPDATED", SessionHandlerEvents.Notification.RTC_CLIENT_CONFIGURATION_UPDATED)
+        assertEquals("rtcClientConfiguration", SessionHandlerBundleKeys.RTC_CLIENT_CONFIGURATION)
+    }
+
     // TS 26.510 V19.2.0 tables 11.3.2-2 and 11.3.2-3: the names of the Dynamic Policy events and error events
     @Test
     fun dynamicPolicyNamesAreThoseOfTheSpecification() {

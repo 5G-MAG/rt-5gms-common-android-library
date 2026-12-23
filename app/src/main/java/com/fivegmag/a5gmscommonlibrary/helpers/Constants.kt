@@ -174,6 +174,9 @@ object SessionHandlerBundleKeys {
     const val MEDIA_ENTRY_POINT_URL = "mediaEntryPointUrl"
     const val STREAMING_ACCESS = "streamingAccess"
 
+    // The payload of RTC_CLIENT_CONFIGURATION_UPDATED (table 11.2.3-2): the RTC Client configuration, an RtcClientConfiguration
+    const val RTC_CLIENT_CONFIGURATION = "rtcClientConfiguration"
+
     // LAUNCH_SERVICE_URL: the 3GPP Service URL (TS 26.510 V19.2.0 clause 6.2)
     const val SERVICE_URL = "serviceUrl"
 
@@ -251,6 +254,7 @@ object SessionHandlerEvents {
         const val SESSION_HANDLING_ACTIVATED = "SESSION_HANDLING_ACTIVATED"
         const val SESSION_HANDLING_TERMINATED = "SESSION_HANDLING_TERMINATED"
         const val STREAMING_ACCESS_UPDATED = "STREAMING_ACCESS_UPDATED"
+        const val RTC_CLIENT_CONFIGURATION_UPDATED = "RTC_CLIENT_CONFIGURATION_UPDATED"
 
         // The former name of SESSION_HANDLING_TERMINATED, which no code sent
         @Deprecated("TS 26.510 V19.2.0 table 11.2.3-2 names the event SESSION_HANDLING_TERMINATED", ReplaceWith("SESSION_HANDLING_TERMINATED"))

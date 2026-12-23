@@ -80,7 +80,7 @@ class ServiceAccessInformationUnitTest {
         assertEquals("https://af.example/m5/na", sai.networkAssistanceConfiguration!!.serverAddresses[0])
     }
 
-    // the features that this client does not use (RTC, Edge, eMBMS, MBS) are not modelled: a resource that offers them still parses
+    // the features that this client does not use (Edge, eMBMS, MBS) are not modelled: a resource that offers them still parses
     @Test
     fun propertiesOfFeaturesThatTheClientDoesNotUseAreIgnored() {
         val extra = full.replace("\"networkAssistanceConfiguration\"", """
@@ -110,5 +110,36 @@ class ServiceAccessInformationUnitTest {
     fun locationReportingIsFalseWhenOmitted() {
         val sai = Gson().fromJson("""{"provisioningSessionId":"p","provisioningSessionType":"MS_DOWNLINK"}""", ServiceAccessInformation::class.java)
         assertFalse(sai.locationReporting)
+    }
+
+    // table 9.2.3.1-1 (rtcClientConfiguration) and table 9.2.3.2-1 (ClientServiceEndpointAccessParameters): the STUN, TURN and SWAP endpoints of an RTC session
+    @Test
+    fun case14c318c476ac_theRtcClientConfigurationOfTheResourceIsKept() {
+        val sai = Gson().fromJson(
+            """{"provisioningSessionId":"p","provisioningSessionType":"RTC","locationReporting":false,
+                "rtcClientConfiguration":{
+                  "stunEndpoints":[{"domainName":"stun.example","portNumbers":[3478,3479]}],
+                  "turnEndpoints":[{"domainName":"turn.example","portNumbers":[5349],"credentials":{"username":"u","passphrase":"s"}}],
+                  "swapEndpoints":[{"domainName":"swap.example","portNumbers":[443]}]}}""",
+            ServiceAccessInformation::class.java
+        )
+        val rtc = sai.rtcClientConfiguration!!
+        assertEquals("stun.example", rtc.stunEndpoints!![0].domainName)
+        assertEquals(listOf(3478, 3479), rtc.stunEndpoints!![0].portNumbers)
+        assertNull(rtc.stunEndpoints!![0].credentials)
+        assertEquals("u", rtc.turnEndpoints!![0].credentials!!.username)
+        assertEquals("s", rtc.turnEndpoints!![0].credentials!!.passphrase)
+        assertEquals("swap.example", rtc.swapEndpoints!![0].domainName)
+    }
+
+    // table 9.2.3.1-1: rtcClientConfiguration is 0..1 and every endpoint list in it is 0..1
+    @Test
+    fun case14c318c476ac_theRtcClientConfigurationAndItsListsMayBeAbsent() {
+        val none = Gson().fromJson("""{"provisioningSessionId":"p","provisioningSessionType":"MS_DOWNLINK"}""", ServiceAccessInformation::class.java)
+        assertNull(none.rtcClientConfiguration)
+        val empty = Gson().fromJson("""{"provisioningSessionId":"p","provisioningSessionType":"RTC","rtcClientConfiguration":{}}""", ServiceAccessInformation::class.java)
+        assertNull(empty.rtcClientConfiguration!!.stunEndpoints)
+        assertNull(empty.rtcClientConfiguration!!.turnEndpoints)
+        assertNull(empty.rtcClientConfiguration!!.swapEndpoints)
     }
 }
