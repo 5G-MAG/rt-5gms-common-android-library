@@ -247,4 +247,13 @@ class SessionHandlerApiConstantsUnitTest {
         assertEquals("UNICAST", DeliveryNetworkPreferences.UNICAST)
         assertEquals(setOf("AUTOMATIC", "UNICAST"), DeliveryNetworkPreferences.ALL)
     }
+
+    // Clause 5.12.3 of TS 26.501 V19.4.0, step 2: "The Media Player transmits consumption reporting user preferences to the Media Session Handler." No
+    // clause defines the preferences: implementation choice (the specification is silent), the user preference is whether consumption reports may be
+    // sent, in the message SET_CONSUMPTION_REPORTING_PREFERENCES with the boolean CONSUMPTION_REPORTING_ENABLED
+    @Test
+    fun case_86f3a98240fb_theConsumptionReportingPreferencesHaveAMessageOfTheirOwn() {
+        assertEquals(54, SessionHandlerMessageTypes.SET_CONSUMPTION_REPORTING_PREFERENCES)
+        assertEquals("consumptionReportingEnabled", SessionHandlerBundleKeys.CONSUMPTION_REPORTING_ENABLED)
+    }
 }

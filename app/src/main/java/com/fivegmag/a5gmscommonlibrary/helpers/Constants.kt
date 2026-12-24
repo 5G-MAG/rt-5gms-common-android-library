@@ -228,6 +228,13 @@ object SessionHandlerMessageTypes {
     // Session Handler its preference with this message; the bundle has DELIVERY_NETWORK_PREFERENCE, one of DeliveryNetworkPreferences, and applies to
     // every media delivery session of the sender, present and future.
     const val SET_DELIVERY_NETWORK_PREFERENCE = 53
+
+    // The consumption reporting user preferences of the user (TS 26.501 V19.4.0 clauses 5.6.1 and 5.12.3: "The Media Player transmits consumption
+    // reporting user preferences to the Media Session Handler."). No clause defines what the preferences are. Implementation choice (the
+    // specification is silent): the Media Player tells the Media Session Handler with this message whether the user allows consumption reports to be
+    // sent; the bundle has CONSUMPTION_REPORTING_ENABLED (the default, when no message was sent, is true) and applies to every media delivery session of
+    // the sender, present and future.
+    const val SET_CONSUMPTION_REPORTING_PREFERENCES = 54
 }
 
 // The values of DELIVERY_NETWORK_PREFERENCE of SET_DELIVERY_NETWORK_PREFERENCE: AUTOMATIC (the default) takes the content from the MBS User Service whenever the
@@ -274,6 +281,9 @@ object SessionHandlerBundleKeys {
 
     // SET_DELIVERY_NETWORK_PREFERENCE: one of DeliveryNetworkPreferences
     const val DELIVERY_NETWORK_PREFERENCE = "deliveryNetworkPreference"
+
+    // SET_CONSUMPTION_REPORTING_PREFERENCES: whether the user allows consumption reports to be sent (boolean)
+    const val CONSUMPTION_REPORTING_ENABLED = "consumptionReportingEnabled"
 
     // The payload of RTC_CLIENT_CONFIGURATION_UPDATED (table 11.2.3-2): the RTC Client configuration, an RtcClientConfiguration
     const val RTC_CLIENT_CONFIGURATION = "rtcClientConfiguration"
