@@ -3,6 +3,7 @@ package com.fivegmag.a5gmscommonlibrary
 import com.fivegmag.a5gmscommonlibrary.consumptionReporting.ConsumptionRequest
 import com.fivegmag.a5gmscommonlibrary.helpers.ClientDataReportingModes
 import com.fivegmag.a5gmscommonlibrary.session.ClientDataReportingEntry
+import com.fivegmag.a5gmscommonlibrary.session.HostRecord
 import com.fivegmag.a5gmscommonlibrary.session.MediaPlayerEntryContext
 import com.fivegmag.a5gmscommonlibrary.session.ServiceLocationUrls
 import com.fivegmag.a5gmscommonlibrary.session.PlaybackRequest
@@ -61,5 +62,20 @@ class PlaybackRequestUnitTest {
         assertNull(ClientDataReportingEntry().adaptationSets)
         assertEquals(false, ClientDataReportingEntry().activatedByEvent)
         assertEquals(true, ClientDataReportingEntry(activatedByEvent = true).activatedByEvent)
+    }
+
+    // ProjectTrackers issue 149, case c984117586d2: the host name of the Media Entry Point resolves to the address of the EAS instance that was selected
+    @Test
+    fun case_c984117586d2_aPlaybackRequestCarriesTheRecordsThatResolveHostNamesToTheAddressesOfTheSelectedEasInstance() {
+        val record = HostRecord("as.example", arrayListOf("192.0.2.10", "2001:db8::10"))
+        val request = PlaybackRequest(ArrayList(), ConsumptionRequest(), ArrayList(), "s", hostRecords = arrayListOf(record))
+        assertEquals("as.example", request.hostRecords!!.single().hostName)
+        assertEquals(listOf("192.0.2.10", "2001:db8::10"), request.hostRecords!!.single().addresses)
+        assertEquals(record, record.copy())
+    }
+
+    @Test
+    fun case_c984117586d2_withoutARecordTheFieldIsNullAndTheHostNameResolvesAsTheSystemDoes() {
+        assertNull(request().hostRecords)
     }
 }

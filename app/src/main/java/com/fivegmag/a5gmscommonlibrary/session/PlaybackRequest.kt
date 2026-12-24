@@ -25,5 +25,8 @@ data class PlaybackRequest(
     /** The client data reporting for CMCD that the Media Player Entry (the manifest) declares; null if it declares none */
     val clientDataReporting: ArrayList<ClientDataReportingEntry>? = null,
     /** What the player needs of the Media Player Entry (the manifest) to apply the service description settings of the application; null if it is not a DASH manifest */
-    val mediaPlayerEntryContext: MediaPlayerEntryContext? = null
+    val mediaPlayerEntryContext: MediaPlayerEntryContext? = null,
+    /** The records that resolve the host name of the Media Entry Point to the address of the "5GMS AS" EAS instance that the Media Session Handler selected
+     *  (TS 26.501 V19.4.0 clause 8.1, steps 23 and 24); null if no EAS instance was selected or the Media Entry Point has no host name */
+    val hostRecords: ArrayList<HostRecord>? = null
 ) : Parcelable
