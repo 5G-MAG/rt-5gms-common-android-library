@@ -27,6 +27,8 @@ data class QoeMetricsRequest(
     var reportingDuration: Long? = null,
     // the configuration has a locationFilter: the Media Session Handler says by CMCD_LOCATION_UPDATE when the UE is inside it
     var locationFiltered: Boolean = false,
+    // TS 26.510 V19.2.0 table 8.2.3.1-1: the locationReporting of the Service Access Information says that the UE location is populated in the QoE metrics reports
+    var locationReporting: Boolean = false,
 ) : Parcelable {
     override fun describeContents(): Int = 0
 }

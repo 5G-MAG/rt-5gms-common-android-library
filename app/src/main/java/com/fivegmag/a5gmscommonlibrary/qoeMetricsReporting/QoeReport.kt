@@ -11,6 +11,7 @@ package com.fivegmag.a5gmscommonlibrary.qoeMetricsReporting
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonPropertyOrder
+import com.fasterxml.jackson.annotation.JsonUnwrapped
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty
 
@@ -24,6 +25,7 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty
     "playList",
     "supplementQoEMetric",
     "delimiters",
+    "locationsAndDelimiter",
     "vrMetric",
     "vrMetricSchemaVersion",
     "periodId",
@@ -71,6 +73,12 @@ data class QoeReport(
     @field:JacksonXmlProperty(localName = "sv:delimiter")
     @field:JacksonXmlElementWrapper(useWrapping = false)
     var delimiters: ArrayList<Delimiter>? = null,
+
+    // TS 26.247 clause 10.6.2 (listing 10.6.2-1): the supplemental event exposure reporting fields (the UE location) stand between the third and
+    // the fourth delimiter, so a report that carries them has three delimiters above, then the fields and the fourth delimiter
+    @field:JsonInclude(JsonInclude.Include.NON_NULL)
+    @field:JsonUnwrapped
+    var locationsAndDelimiter: LocationsAndDelimiter? = null,
 
     @field:JacksonXmlProperty(isAttribute = true, localName = "periodID")
     var periodId: String = "",

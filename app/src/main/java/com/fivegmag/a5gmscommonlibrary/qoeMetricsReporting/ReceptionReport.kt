@@ -49,6 +49,11 @@ data class ReceptionReport(
     @field:JacksonXmlProperty(isAttribute = true, localName = "xmlns:sup")
     var sup: String? = null,
 
+    // the name space of the supplemental event exposure reporting fields (TS 26.247 clause 10.6.2), declared when the report carries them
+    @field:JsonInclude(JsonInclude.Include.NON_NULL)
+    @field:JacksonXmlProperty(isAttribute = true, localName = "xmlns:evex")
+    var evex: String? = null,
+
     // the name space of the virtual reality metrics (TS 26.118 V19.0.0 clause 9.4.3), declared when the report carries them
     @field:JsonInclude(JsonInclude.Include.NON_NULL)
     @field:JacksonXmlProperty(isAttribute = true, localName = "xmlns:vr")
