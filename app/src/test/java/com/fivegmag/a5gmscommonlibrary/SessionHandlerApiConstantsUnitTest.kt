@@ -1,5 +1,6 @@
 package com.fivegmag.a5gmscommonlibrary
 
+import com.fivegmag.a5gmscommonlibrary.helpers.DeliveryNetworkPreferences
 import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerCapabilities
 import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerErrorReasons
 import com.fivegmag.a5gmscommonlibrary.helpers.MediaPlayerMediaTypes
@@ -233,5 +234,17 @@ class SessionHandlerApiConstantsUnitTest {
         val sessionHandlerNumbers = SessionHandlerMessageTypes::class.java.declaredFields
             .filter { it.type == Int::class.javaPrimitiveType }.map { it.getInt(null) }
         assertEquals(false, sessionHandlerNumbers.contains(MediaPlayerMessageTypes.MEDIA_PLAYER_NOTIFICATION))
+    }
+
+    // Clause 5.12.4.1 of TS 26.501 V19.4.0 has the delivery network chosen "according to reception conditions, user preferences or other policies", and clause 4.14 of
+    // TS 26.512 V19.3.0 leaves the execution to the implementation: implementation choice (the specification is silent), the user preference reaches the Media
+    // Session Handler with a message of its own, SET_DELIVERY_NETWORK_PREFERENCE, with the value in DELIVERY_NETWORK_PREFERENCE
+    @Test
+    fun case_a4ea9cd507fb_theDeliveryNetworkPreferenceHasAMessageOfItsOwn() {
+        assertEquals(53, SessionHandlerMessageTypes.SET_DELIVERY_NETWORK_PREFERENCE)
+        assertEquals("deliveryNetworkPreference", SessionHandlerBundleKeys.DELIVERY_NETWORK_PREFERENCE)
+        assertEquals("AUTOMATIC", DeliveryNetworkPreferences.AUTOMATIC)
+        assertEquals("UNICAST", DeliveryNetworkPreferences.UNICAST)
+        assertEquals(setOf("AUTOMATIC", "UNICAST"), DeliveryNetworkPreferences.ALL)
     }
 }

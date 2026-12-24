@@ -221,6 +221,21 @@ object SessionHandlerMessageTypes {
     // has MEDIA_DELIVERY_SESSION_IDENTIFIER, MANIFEST_URL (the Media Entry Point as the 5GMSd AS serves it at M4d) and, only while the service is available as
     // an MBS User Service, HOSTED_MANIFEST_URL (the manifest on the Media Server in the MBSTF Client).
     const val UPDATE_MANIFEST_LOCATION = 52
+
+    // The user preference for the delivery network of hybrid unicast and MBS (or eMBMS) delivery (TS 26.501 V19.4.0 clauses 5.10.5.1 and 5.12.4.1: the
+    // delivery network is selected "according to reception conditions, user preferences or other policies"; TS 26.512 V19.3.0 clause 4.14 leaves the
+    // execution to the implementation). Implementation choice (the specification is silent): the Media Player or the application tells the Media
+    // Session Handler its preference with this message; the bundle has DELIVERY_NETWORK_PREFERENCE, one of DeliveryNetworkPreferences, and applies to
+    // every media delivery session of the sender, present and future.
+    const val SET_DELIVERY_NETWORK_PREFERENCE = 53
+}
+
+// The values of DELIVERY_NETWORK_PREFERENCE of SET_DELIVERY_NETWORK_PREFERENCE: AUTOMATIC (the default) takes the content from the MBS User Service whenever the
+// service is available as one and from the 5GMSd AS over M4d otherwise; UNICAST takes it from the 5GMSd AS over M4d only
+object DeliveryNetworkPreferences {
+    const val AUTOMATIC = "AUTOMATIC"
+    const val UNICAST = "UNICAST"
+    val ALL: Set<String> = setOf(AUTOMATIC, UNICAST)
 }
 
 // TS 26.510 V19.2.0 table 7.3.4.3-1: the types of Provisioning Session (provisioningSessionType of the Service Access Information)
@@ -256,6 +271,9 @@ object SessionHandlerBundleKeys {
     // UPDATE_MANIFEST_LOCATION: the manifest at the 5GMSd AS and, while the service is available as an MBS User Service, on the Media Server in the MBSTF Client
     const val MANIFEST_URL = "manifestUrl"
     const val HOSTED_MANIFEST_URL = "hostedManifestUrl"
+
+    // SET_DELIVERY_NETWORK_PREFERENCE: one of DeliveryNetworkPreferences
+    const val DELIVERY_NETWORK_PREFERENCE = "deliveryNetworkPreference"
 
     // The payload of RTC_CLIENT_CONFIGURATION_UPDATED (table 11.2.3-2): the RTC Client configuration, an RtcClientConfiguration
     const val RTC_CLIENT_CONFIGURATION = "rtcClientConfiguration"
