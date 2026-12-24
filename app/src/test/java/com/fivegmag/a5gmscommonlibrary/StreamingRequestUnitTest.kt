@@ -3,7 +3,10 @@ package com.fivegmag.a5gmscommonlibrary
 import com.fivegmag.a5gmscommonlibrary.helpers.ProvisioningSessionTypes
 import com.fivegmag.a5gmscommonlibrary.helpers.SessionHandlerBundleKeys
 import com.fivegmag.a5gmscommonlibrary.helpers.SessionHandlerMessageTypes
+import com.fivegmag.a5gmscommonlibrary.models.DynamicPolicyInvocationConfiguration
 import com.fivegmag.a5gmscommonlibrary.models.EntryPoint
+import com.fivegmag.a5gmscommonlibrary.models.NetworkAssistanceConfiguration
+import com.fivegmag.a5gmscommonlibrary.models.PolicyTemplateBinding
 import com.fivegmag.a5gmscommonlibrary.models.ServiceAccessInformation
 import com.fivegmag.a5gmscommonlibrary.qoeMetricsReporting.QoeMetricsRequest
 import com.fivegmag.a5gmscommonlibrary.session.StreamingRequest
@@ -55,6 +58,24 @@ class StreamingRequestUnitTest {
         val request = StreamingRequest(arrayListOf(ingest), "s", qoeMetricsRequests = arrayListOf(metrics))
         assertEquals("mrc1", request.qoeMetricsRequests.single().metricsReportingConfigurationId)
         assertEquals(emptyList<QoeMetricsRequest>(), StreamingRequest(arrayListOf(ingest), "s").qoeMetricsRequests)
+    }
+
+    // TS 26.512 V19.3.0 clause 5.1: QoS policy and support for AF-based network assistance accessed over M5u are further passed to the Media Streamer
+    @Test
+    fun case_94053c7ead2b_aStreamingRequestCarriesThePolicyAndNetworkAssistanceConfigurationsOfTheServiceAccessInformation() {
+        val policy = DynamicPolicyInvocationConfiguration(
+            arrayListOf("https://maf.example/3gpp-maf-dynamic-policies/v1/"),
+            arrayListOf(PolicyTemplateBinding("gold", "pt1")),
+            arrayListOf("SDF_METHOD_5_TUPLE")
+        )
+        val assistance = NetworkAssistanceConfiguration(arrayListOf("https://maf.example/3gpp-maf-network-assistance/v1/"))
+        val request = StreamingRequest(arrayListOf(ingest), "s", dynamicPolicyInvocationConfiguration = policy, networkAssistanceConfiguration = assistance)
+        assertEquals("pt1", request.dynamicPolicyInvocationConfiguration!!.policyTemplateBindings.single().policyTemplateId)
+        assertEquals(listOf("https://maf.example/3gpp-maf-network-assistance/v1/"), request.networkAssistanceConfiguration!!.serverAddresses)
+        // a Provisioning Session without the features leaves them out
+        val plain = StreamingRequest(arrayListOf(ingest), "s")
+        assertNull(plain.dynamicPolicyInvocationConfiguration)
+        assertNull(plain.networkAssistanceConfiguration)
     }
 
     // TS 26.512 V19.3.0 clause 5.9.2: a desired content delivery configuration is optional

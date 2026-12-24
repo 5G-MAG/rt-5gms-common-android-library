@@ -1,7 +1,9 @@
 package com.fivegmag.a5gmscommonlibrary.session
 
 import android.os.Parcelable
+import com.fivegmag.a5gmscommonlibrary.models.DynamicPolicyInvocationConfiguration
 import com.fivegmag.a5gmscommonlibrary.models.EntryPoint
+import com.fivegmag.a5gmscommonlibrary.models.NetworkAssistanceConfiguration
 import com.fivegmag.a5gmscommonlibrary.qoeMetricsReporting.QoeMetricsRequest
 import kotlinx.parcelize.Parcelize
 
@@ -22,5 +24,9 @@ data class StreamingRequest(
     val qoeMetricsRequests: ArrayList<QoeMetricsRequest> = ArrayList(),
     /** The content delivery protocols (DeliveryProtocols), most preferred first, and the multipath preference (MultipathModes) of the 3GPP Service URL; null if it gave none */
     val deliveryProtocols: ArrayList<String>? = null,
-    val multipathMode: String? = null
+    val multipathMode: String? = null,
+    /** The dynamic policy invocation configuration of the Service Access Information: the "QoS policy" that is passed on to the Media Streamer (clause 5.1); null if the Provisioning Session has none */
+    val dynamicPolicyInvocationConfiguration: DynamicPolicyInvocationConfiguration? = null,
+    /** The network assistance configuration of the Service Access Information: the "support for AF-based network assistance" that is passed on to the Media Streamer (clause 5.1); null if the Provisioning Session has none */
+    val networkAssistanceConfiguration: NetworkAssistanceConfiguration? = null
 ) : Parcelable
