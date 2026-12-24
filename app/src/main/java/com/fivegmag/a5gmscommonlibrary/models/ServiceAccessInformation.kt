@@ -31,7 +31,9 @@ data class ServiceAccessInformation(
     val dynamicPolicyInvocationConfiguration: DynamicPolicyInvocationConfiguration? = null,
     val networkAssistanceConfiguration: NetworkAssistanceConfiguration? = null,
     // 0..1 in table 9.2.3.1-1 of TS 26.510 V19.2.0: present if real-time media communication (RTC) is provisioned
-    val rtcClientConfiguration: RtcClientConfiguration? = null
+    val rtcClientConfiguration: RtcClientConfiguration? = null,
+    // table 9.2.3.1-1: present only for a Provisioning Session with client-driven edge computing management mode
+    val clientEdgeResourcesConfiguration: ClientEdgeResourcesConfiguration? = null
 ) : Parcelable
 
 @Parcelize

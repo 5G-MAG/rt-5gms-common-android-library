@@ -80,12 +80,11 @@ class ServiceAccessInformationUnitTest {
         assertEquals("https://af.example/m5/na", sai.networkAssistanceConfiguration!!.serverAddresses[0])
     }
 
-    // the features that this client does not use (Edge, eMBMS, MBS) are not modelled: a resource that offers them still parses
+    // the features that this client does not use (eMBMS, MBS) are not modelled: a resource that offers them still parses
     @Test
     fun propertiesOfFeaturesThatTheClientDoesNotUseAreIgnored() {
         val extra = full.replace("\"networkAssistanceConfiguration\"", """
             "rtcClientConfiguration": {"stunEndpoints": [{"domainName": "stun.example", "portNumbers": [3478]}]},
-            "clientEdgeResourcesConfiguration": {"easDiscoveryTemplate": {"easId": "eas1"}},
             "networkAssistanceConfiguration"""")
         val sai = Gson().fromJson(extra, ServiceAccessInformation::class.java)
         assertEquals("ps1", sai.provisioningSessionId)
