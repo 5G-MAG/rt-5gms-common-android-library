@@ -74,4 +74,10 @@ class EdgeApplicationClientApiUnitTest {
         assertEquals("subscriptionId", EdgeApplicationClientBundleKeys.SUBSCRIPTION_ID)
         assertEquals("cause", EdgeApplicationClientBundleKeys.CAUSE)
     }
+
+    // table 8.14.3.15-1: the EEC services subscription update request has a preferred ECSP list, which the subscription request has in its AC profile
+    @Test
+    fun case_81b5b6e028a0_thePreferredEcspListOfASubscriptionUpdateHasItsOwnKey() {
+        assertEquals("preferredEcspList", EdgeApplicationClientBundleKeys.PREFERRED_ECSP_LIST)
+    }
 }

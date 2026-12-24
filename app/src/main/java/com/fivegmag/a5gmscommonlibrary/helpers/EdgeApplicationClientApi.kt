@@ -91,8 +91,13 @@ object EdgeApplicationClientBundleKeys {
     // the list of EEC services that the EEC confirms to handle: strings of EecServices
     const val CONFIRMED_EEC_SERVICES = "confirmedEecServices"
 
-    // the list of EAS profiles of a notification (table 8.14.3.14-1): the JSON array of DiscoveredEas of TS 24.558 (eas and lifeTime), a string
+    // the list of EAS profiles of a notification (table 8.14.3.14-1): the JSON array of DiscoveredEas of TS 24.558 (eas and lifeTime), a string;
+    // a notification that has it relates to EAS discovery
     const val EAS_PROFILES = "easProfiles"
+
+    // the preferred ECSP list of an EEC services subscription update request (table 8.14.3.15-1): the identifiers of the ECSPs, strings; the
+    // subscription request has it in its AC profile (prefEcsps)
+    const val PREFERRED_ECSP_LIST = "preferredEcspList"
 
     // the requested ACR action and the S-EAS information of an ACR trigger request (table 8.14.3.10-1): the action is a string of AcrActions,
     // the S-EAS information is the identifier of the EAS
