@@ -39,6 +39,8 @@ data class ServiceAccessInformation(
 @Parcelize
 data class StreamingAccess(
     val entryPoints: ArrayList<EntryPoint>?,
+    /** a pointer to an eMBMS User Service Announcement document, 0..1 (table 9.2.3.1-1) */
+    val eMBMSServiceAnnouncementLocator: String? = null,
     /** the external service identifier of the MBS User Service, 0..1 (table 9.2.3.1-1) */
     val mbsExternalServiceIdentifier: String? = null
 ) : Parcelable
