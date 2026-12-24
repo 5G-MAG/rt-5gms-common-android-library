@@ -117,6 +117,17 @@ class SessionHandlerApiConstantsUnitTest {
         assertEquals("metricsReportingConfigurationId", SessionHandlerBundleKeys.METRICS_REPORTING_CONFIGURATION_ID)
     }
 
+    // TS 26.512 V19.3.0 clause 4.14: whether the manifest request goes to the Media Server in the MBSTF Client or to the 5GMSd AS depends on whether the
+    // service is currently available as an MBS User Service, so the Media Session Handler tells the Media Stream Handler where the manifest is now
+    // (cases df4767aa0e95 and ec02de0295f3)
+    @Test
+    fun case_df4767aa0e95_ec02de0295f3_theLocationOfTheManifestHasItsOwnMessageAndKeys() {
+        assertEquals(52, SessionHandlerMessageTypes.UPDATE_MANIFEST_LOCATION)
+        assertEquals("manifestUrl", SessionHandlerBundleKeys.MANIFEST_URL)
+        assertEquals("hostedManifestUrl", SessionHandlerBundleKeys.HOSTED_MANIFEST_URL)
+        assertEquals(false, SessionHandlerMessageTypes.UPDATE_MANIFEST_LOCATION == SessionHandlerMessageTypes.TRIGGER_STREAMING)
+    }
+
     // TS 26.512 V19.3.0 table 13.2.4-2: the names of the capabilities are those of the specification; the interrogation has a message and a reply
     @Test
     fun theCapabilitiesAreNamedAsInTable13_2_4_2() {

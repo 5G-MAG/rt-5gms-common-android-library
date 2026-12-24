@@ -213,6 +213,14 @@ object SessionHandlerMessageTypes {
     // Uplink media streaming: the Media Session Handler triggers the Media Streamer to begin streaming (TS 26.512 V19.3.0 clause 5.1), as
     // TRIGGER_PLAYBACK triggers the Media Player. The bundle has the StreamingRequest in SessionHandlerBundleKeys.STREAMING_REQUEST.
     const val TRIGGER_STREAMING = 51
+
+    // Downlink media streaming via MBS (TS 26.512 V19.3.0 clause 4.14): "If the 5GMSd service is currently available as an MBS User Service, the 5GMSd
+    // Client forwards the manifest request to the Media Server in the MBSTF Client ...; otherwise, it forwards the request to the 5GMSd AS", and "The
+    // detailed execution of dynamically handling this decision is left to implementation". Implementation choice (the specification is silent): the
+    // Media Session Handler tells the Media Stream Handler, with this message, where the manifest of the media delivery session is served now. The bundle
+    // has MEDIA_DELIVERY_SESSION_IDENTIFIER, MANIFEST_URL (the Media Entry Point as the 5GMSd AS serves it at M4d) and, only while the service is available as
+    // an MBS User Service, HOSTED_MANIFEST_URL (the manifest on the Media Server in the MBSTF Client).
+    const val UPDATE_MANIFEST_LOCATION = 52
 }
 
 // TS 26.510 V19.2.0 table 7.3.4.3-1: the types of Provisioning Session (provisioningSessionType of the Service Access Information)
@@ -244,6 +252,10 @@ object SessionHandlerBundleKeys {
 
     // TRIGGER_STREAMING: the StreamingRequest for the Media Streamer
     const val STREAMING_REQUEST = "streamingRequest"
+
+    // UPDATE_MANIFEST_LOCATION: the manifest at the 5GMSd AS and, while the service is available as an MBS User Service, on the Media Server in the MBSTF Client
+    const val MANIFEST_URL = "manifestUrl"
+    const val HOSTED_MANIFEST_URL = "hostedManifestUrl"
 
     // The payload of RTC_CLIENT_CONFIGURATION_UPDATED (table 11.2.3-2): the RTC Client configuration, an RtcClientConfiguration
     const val RTC_CLIENT_CONFIGURATION = "rtcClientConfiguration"
