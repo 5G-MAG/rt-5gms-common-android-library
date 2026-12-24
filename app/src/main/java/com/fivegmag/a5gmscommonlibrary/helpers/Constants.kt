@@ -209,6 +209,17 @@ object SessionHandlerMessageTypes {
     // delivery session is finished (TS 26.510 V19.2.0 clause 5.6.3, TS 26.512 V19.3.0 clause 4.9.2); the bundle has the configuration identifier
     // that names the job in METRICS_REPORTING_CONFIGURATION_ID. The number leaves 48 and 49 free for messages that are added at the same time.
     const val DESTROY_METRICS_COLLECTION_JOB = 50
+
+    // Uplink media streaming: the Media Session Handler triggers the Media Streamer to begin streaming (TS 26.512 V19.3.0 clause 5.1), as
+    // TRIGGER_PLAYBACK triggers the Media Player. The bundle has the StreamingRequest in SessionHandlerBundleKeys.STREAMING_REQUEST.
+    const val TRIGGER_STREAMING = 51
+}
+
+// TS 26.510 V19.2.0 table 7.3.4.3-1: the types of Provisioning Session (provisioningSessionType of the Service Access Information)
+object ProvisioningSessionTypes {
+    const val MS_DOWNLINK = "MS_DOWNLINK"
+    const val MS_UPLINK = "MS_UPLINK"
+    const val RTC = "RTC"
 }
 
 // Table 11.2.3-1: sessionHandlingState
@@ -230,6 +241,9 @@ object SessionHandlerBundleKeys {
     const val EVENT = "event"
     const val MEDIA_ENTRY_POINT_URL = "mediaEntryPointUrl"
     const val STREAMING_ACCESS = "streamingAccess"
+
+    // TRIGGER_STREAMING: the StreamingRequest for the Media Streamer
+    const val STREAMING_REQUEST = "streamingRequest"
 
     // The payload of RTC_CLIENT_CONFIGURATION_UPDATED (table 11.2.3-2): the RTC Client configuration, an RtcClientConfiguration
     const val RTC_CLIENT_CONFIGURATION = "rtcClientConfiguration"
