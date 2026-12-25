@@ -29,6 +29,9 @@ data class QoeMetricsRequest(
     var locationFiltered: Boolean = false,
     // TS 26.510 V19.2.0 table 8.2.3.1-1: the locationReporting of the Service Access Information says that the UE location is populated in the QoE metrics reports
     var locationReporting: Boolean = false,
+    // TS 26.510 V19.2.0 clause 5.6.3 (RAN-based metrics reporting): the configuration of the metrics collection job as a document of clause L.2 of TS 26.247 in
+    // which only the attribute metrics is used; when it is present the metrics of the job are those that it lists
+    var jobConfiguration: String? = null,
 ) : Parcelable {
     override fun describeContents(): Int = 0
 }
