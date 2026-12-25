@@ -279,6 +279,11 @@ object SessionHandlerBundleKeys {
     const val MANIFEST_URL = "manifestUrl"
     const val HOSTED_MANIFEST_URL = "hostedManifestUrl"
 
+    // CREATE_MEDIA_DELIVERY_SESSION, optional additional parameter (TS 26.512 V19.3.0 clause 5.1): the ServiceAccessInformation (Parcelable) that the
+    // application has already acquired via private means at M8; the Media Session Handler then does not acquire it at M5. Implementation choice (the
+    // specification is silent): the name of the parameter and its type.
+    const val SERVICE_ACCESS_INFORMATION = "serviceAccessInformation"
+
     // SET_DELIVERY_NETWORK_PREFERENCE: one of DeliveryNetworkPreferences
     const val DELIVERY_NETWORK_PREFERENCE = "deliveryNetworkPreference"
 

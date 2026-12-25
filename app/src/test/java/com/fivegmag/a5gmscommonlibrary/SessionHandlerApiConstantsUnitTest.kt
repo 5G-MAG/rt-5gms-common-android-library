@@ -256,4 +256,12 @@ class SessionHandlerApiConstantsUnitTest {
         assertEquals(54, SessionHandlerMessageTypes.SET_CONSUMPTION_REPORTING_PREFERENCES)
         assertEquals("consumptionReportingEnabled", SessionHandlerBundleKeys.CONSUMPTION_REPORTING_ENABLED)
     }
+
+    // Clause 5.1 of TS 26.512 V19.3.0: "if the 5GMSu-Aware Application has already acquired all necessary Service Access Information via private means at
+    // reference point M8, this may be supplied directly to the Media Session Handler at reference point M6u as additional parameters". No clause names the
+    // parameter: implementation choice (the specification is silent), the key SERVICE_ACCESS_INFORMATION of the message CREATE_MEDIA_DELIVERY_SESSION
+    @Test
+    fun case_e8c4e2ff9a2a_theServiceAccessInformationThatTheApplicationSuppliesHasAKey() {
+        assertEquals("serviceAccessInformation", SessionHandlerBundleKeys.SERVICE_ACCESS_INFORMATION)
+    }
 }
