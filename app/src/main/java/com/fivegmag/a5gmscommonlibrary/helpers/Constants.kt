@@ -354,6 +354,10 @@ object SessionHandlerBundleKeys {
     const val TARGET_DOWNLINK_BIT_RATE = "targetDownlinkBitRate"
     const val TARGET_UPLINK_BIT_RATE = "targetUplinkBitRate"
 
+    // Not an input parameter of table 11.3.1.2-1 either: the mediaTransportParameters that the Dynamic Policy invoker populates in the application flows
+    // (TS 26.510 V19.2.0 clause 5.3.3.2); the value is a ProtocolDescription (Parcelable)
+    const val MEDIA_TRANSPORT_PARAMETERS = "mediaTransportParameters"
+
     // Clause 11.4: the input parameter componentReference (tables 11.4.1.1-1, 11.4.1.2-1) and the payloads of the events (tables 11.4.2-2, 11.4.2-3)
     const val COMPONENT_REFERENCE = "componentReference"
     const val RECOMMENDATION_SOURCE = "recommendationSource"

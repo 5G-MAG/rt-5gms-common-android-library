@@ -121,4 +121,24 @@ class DynamicPolicyModelsUnitTest {
         assertFalse(gson.toJson(DynamicPolicy("s1", "pt1", arrayListOf())).contains("location"))
         assertFalse(gson.toJson(NetworkAssistanceSession("s1", flow)).contains("location"))
     }
+
+    // TS 26.510 V19.2.0 table 7.3.3.2-1: mediaTransportParameters (ProtocolDescription of TS 29.571 V19.8.0), 0..1, written when given and left out otherwise
+    @Test
+    fun case_c275ce8dcf46_theMediaTransportParametersOfAnApplicationFlowAreWrittenWhenGiven() {
+        val parameters = com.fivegmag.a5gmscommonlibrary.models.ProtocolDescription(
+            transportProto = "RTP",
+            rtpHeaderExtInfo = com.fivegmag.a5gmscommonlibrary.models.RtpHeaderExtInfo("PDU_SET_MARKING", 5, false, true, true),
+            addRtpHeaderExtInfo = arrayListOf(com.fivegmag.a5gmscommonlibrary.models.RtpHeaderExtInfo("EXPEDITED_TRANSFER_IND", 6)),
+            rtpPayloadInfoList = arrayListOf(com.fivegmag.a5gmscommonlibrary.models.RtpPayloadInfo(arrayListOf(96, 97), "H264")),
+            mriTransferInfo = com.fivegmag.a5gmscommonlibrary.models.MriTransferInfo("UDP_OPTION")
+        )
+        val flow = com.fivegmag.a5gmscommonlibrary.models.ApplicationFlowDescription("2_TUPLE", mediaTransportParameters = parameters)
+        val json = gson.toJson(flow)
+        assertTrue(json, json.contains("\"mediaTransportParameters\":{\"transportProto\":\"RTP\",\"rtpHeaderExtInfo\":{\"rtpHeaderExtType\":\"PDU_SET_MARKING\",\"rtpHeaderExtId\":5,\"longFormat\":false,\"pduSetSizeActive\":true,\"pduSetPduCountActive\":true}"))
+        assertTrue(json, json.contains("\"addRtpHeaderExtInfo\":[{\"rtpHeaderExtType\":\"EXPEDITED_TRANSFER_IND\",\"rtpHeaderExtId\":6}]"))
+        assertTrue(json, json.contains("\"rtpPayloadInfoList\":[{\"rtpPayloadTypeList\":[96,97],\"rtpPayloadFormat\":\"H264\"}]"))
+        assertTrue(json, json.contains("\"mriTransferInfo\":{\"transferMethod\":\"UDP_OPTION\"}"))
+        assertEquals(parameters, gson.fromJson(json, com.fivegmag.a5gmscommonlibrary.models.ApplicationFlowDescription::class.java).mediaTransportParameters)
+        assertFalse(gson.toJson(com.fivegmag.a5gmscommonlibrary.models.ApplicationFlowDescription("2_TUPLE")).contains("mediaTransportParameters"))
+    }
 }

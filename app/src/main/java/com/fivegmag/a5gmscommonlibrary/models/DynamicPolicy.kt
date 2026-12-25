@@ -34,13 +34,51 @@ data class IpPacketFilterSet(
     val securityParametersIndex: Long? = null
 ) : Parcelable
 
+/**
+ * RtpHeaderExtInfo (TS 29.571 V19.8.0): an RTP header extension that carries PDU Set information. The types are strings, as in the specification, which
+ * also allows values other than the ones it lists (rtpHeaderExtType: PDU_SET_MARKING, DYN_CHANGING_TRAFFIC_CHAR, EXPEDITED_TRANSFER_IND).
+ */
+@Parcelize
+data class RtpHeaderExtInfo(
+    val rtpHeaderExtType: String? = null,
+    val rtpHeaderExtId: Int? = null,
+    val longFormat: Boolean? = null,
+    val pduSetSizeActive: Boolean? = null,
+    val pduSetPduCountActive: Boolean? = null
+) : Parcelable
+
+/** RtpPayloadInfo (TS 29.571 V19.8.0): the RTP payload types (0 to 127) and the payload format (H264, H265, or another string) */
+@Parcelize
+data class RtpPayloadInfo(
+    val rtpPayloadTypeList: ArrayList<Int>? = null,
+    val rtpPayloadFormat: String? = null
+) : Parcelable
+
+/** MriTransferInfo (TS 29.571 V19.8.0): how the media related information is transferred (transferMethod: UDP_OPTION, or another string) */
+@Parcelize
+data class MriTransferInfo(val transferMethod: String? = null) : Parcelable
+
+/**
+ * ProtocolDescription (TS 29.571 V19.8.0), the type of mediaTransportParameters of an ApplicationFlowDescription: "information to derive PDU set
+ * information". transportProto is RTP, SRTP, MOQT or another string.
+ */
+@Parcelize
+data class ProtocolDescription(
+    val transportProto: String? = null,
+    val rtpHeaderExtInfo: RtpHeaderExtInfo? = null,
+    val addRtpHeaderExtInfo: ArrayList<RtpHeaderExtInfo>? = null,
+    val rtpPayloadInfoList: ArrayList<RtpPayloadInfo>? = null,
+    val mriTransferInfo: MriTransferInfo? = null
+) : Parcelable
+
 /** ApplicationFlowDescription (table 7.3.3.2-1); exactly one of packetFilter and domainName is populated */
 @Parcelize
 data class ApplicationFlowDescription(
     val filterMethod: String,
     val packetFilter: IpPacketFilterSet? = null,
     val domainName: String? = null,
-    val mediaType: String? = null
+    val mediaType: String? = null,
+    val mediaTransportParameters: ProtocolDescription? = null
 ) : Parcelable
 
 /** UnidirectionalBitRateSpecification (table 7.3.3.5-1); BitRate is the string of TS 29.571, for example "5 Mbps" */

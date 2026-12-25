@@ -264,4 +264,12 @@ class SessionHandlerApiConstantsUnitTest {
     fun case_e8c4e2ff9a2a_theServiceAccessInformationThatTheApplicationSuppliesHasAKey() {
         assertEquals("serviceAccessInformation", SessionHandlerBundleKeys.SERVICE_ACCESS_INFORMATION)
     }
+
+    // Clause 5.3.3.2 of TS 26.510 V19.2.0: "the Dynamic Policy invoker shall also populate the mediaTransportParameters property with the media transport
+    // protocol parameters": the invoker of activatePolicy() is the application, which hands the parameters over in this key (implementation choice, the
+    // specification is silent about the name and the type of the additional parameter of table 11.3.1.2-1)
+    @Test
+    fun case_c275ce8dcf46_theMediaTransportParametersOfActivatePolicyHaveAKey() {
+        assertEquals("mediaTransportParameters", SessionHandlerBundleKeys.MEDIA_TRANSPORT_PARAMETERS)
+    }
 }
