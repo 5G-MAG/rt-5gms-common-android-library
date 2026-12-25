@@ -284,6 +284,11 @@ object SessionHandlerBundleKeys {
     // specification is silent): the name of the parameter and its type.
     const val SERVICE_ACCESS_INFORMATION = "serviceAccessInformation"
 
+    // The payload of ERROR_SESSION_HANDLING (table 11.2.3-3 of TS 26.510 V19.2.0) when the Media AF answered the Media Session Handler with a redirect for the
+    // authorisation (TS 26.501 V19.4.0 clause 6.3.3.3, step 3: "which is forwarded to the 5GMSu-Aware Application"): the URL that the redirect names (its
+    // Location). Implementation choice (the specification is silent): the event and the name of this additional payload.
+    const val AUTHORISATION_REDIRECT_URL = "authorisationRedirectUrl"
+
     // SET_DELIVERY_NETWORK_PREFERENCE: one of DeliveryNetworkPreferences
     const val DELIVERY_NETWORK_PREFERENCE = "deliveryNetworkPreference"
 

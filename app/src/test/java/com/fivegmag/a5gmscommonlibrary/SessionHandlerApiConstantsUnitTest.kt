@@ -272,4 +272,12 @@ class SessionHandlerApiConstantsUnitTest {
     fun case_c275ce8dcf46_theMediaTransportParametersOfActivatePolicyHaveAKey() {
         assertEquals("mediaTransportParameters", SessionHandlerBundleKeys.MEDIA_TRANSPORT_PARAMETERS)
     }
+
+    // Clause 6.3.3.3 of TS 26.501 V19.4.0 (step 3 of the authorisation flow): "The 5GMSu AF sends a redirect to the Media Session Handler, which is forwarded to the
+    // 5GMSu-Aware Application." No clause names the event or the payload: implementation choice (the specification is silent), ERROR_SESSION_HANDLING
+    // (table 11.2.3-3 of TS 26.510) with the additional payload AUTHORISATION_REDIRECT_URL
+    @Test
+    fun case_6528f37e0c1e_theRedirectOfTheAuthorisationHasAKey() {
+        assertEquals("authorisationRedirectUrl", SessionHandlerBundleKeys.AUTHORISATION_REDIRECT_URL)
+    }
 }
