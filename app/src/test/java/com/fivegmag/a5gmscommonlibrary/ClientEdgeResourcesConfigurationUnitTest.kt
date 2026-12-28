@@ -22,7 +22,7 @@ class ClientEdgeResourcesConfigurationUnitTest {
     )
 
     @Test
-    fun everyPropertyOfTheConfigurationIsKept() {
+    fun case_f2178a6ba04f_everyPropertyOfTheConfigurationIsKept() {
         val edge = sai(
             """{
               "eligibilityCriteria": {

@@ -113,7 +113,7 @@ class ServiceAccessInformationUnitTest {
 
     // table 9.2.3.1-1 (rtcClientConfiguration) and table 9.2.3.2-1 (ClientServiceEndpointAccessParameters): the STUN, TURN and SWAP endpoints of an RTC session
     @Test
-    fun case14c318c476ac_theRtcClientConfigurationOfTheResourceIsKept() {
+    fun case_14c318c476ac_theRtcClientConfigurationOfTheResourceIsKept() {
         val sai = Gson().fromJson(
             """{"provisioningSessionId":"p","provisioningSessionType":"RTC","locationReporting":false,
                 "rtcClientConfiguration":{
@@ -133,7 +133,7 @@ class ServiceAccessInformationUnitTest {
 
     // table 9.2.3.1-1: rtcClientConfiguration is 0..1 and every endpoint list in it is 0..1
     @Test
-    fun case14c318c476ac_theRtcClientConfigurationAndItsListsMayBeAbsent() {
+    fun case_14c318c476ac_theRtcClientConfigurationAndItsListsMayBeAbsent() {
         val none = Gson().fromJson("""{"provisioningSessionId":"p","provisioningSessionType":"MS_DOWNLINK"}""", ServiceAccessInformation::class.java)
         assertNull(none.rtcClientConfiguration)
         val empty = Gson().fromJson("""{"provisioningSessionId":"p","provisioningSessionType":"RTC","rtcClientConfiguration":{}}""", ServiceAccessInformation::class.java)

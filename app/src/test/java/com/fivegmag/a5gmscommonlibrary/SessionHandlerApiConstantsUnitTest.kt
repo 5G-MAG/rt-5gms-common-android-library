@@ -49,7 +49,7 @@ class SessionHandlerApiConstantsUnitTest {
 
     // TS 26.510 V19.2.0 table 11.2.3-2: the event of an update of the RTC Client configuration, with the key of its payload
     @Test
-    fun case14c318c476ac_theRtcClientConfigurationEventIsNamedAsTheTable() {
+    fun case_14c318c476ac_theRtcClientConfigurationEventIsNamedAsTheTable() {
         assertEquals("RTC_CLIENT_CONFIGURATION_UPDATED", SessionHandlerEvents.Notification.RTC_CLIENT_CONFIGURATION_UPDATED)
         assertEquals("rtcClientConfiguration", SessionHandlerBundleKeys.RTC_CLIENT_CONFIGURATION)
     }
@@ -152,14 +152,14 @@ class SessionHandlerApiConstantsUnitTest {
 
     // TS 26.512 V19.3.0 table 13.2.2-1: the states of the Media Player
     @Test
-    fun theMediaPlayerStatesAreThoseOfTable13_2_2_1() {
+    fun case_51caa4b89a83_theMediaPlayerStatesAreThoseOfTable13_2_2_1() {
         val states = MediaPlayerStates::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
         assertEquals(setOf("IDLE", "INITIALIZED", "READY", "PRELOADED", "PLAYING", "DOWNLOADING", "PAUSED"), states.toSet())
     }
 
     // Tables 13.2.5-1 and 13.2.5-2: the names of the notification events and of the error reasons
     @Test
-    fun case_4cab501c778e_eea760fc1335_theMediaPlayerNotificationsAndErrorReasonsAreNamedAsInTable13_2_5() {
+    fun case_4cab501c778e_eea760fc1335_fbf33b7a4eb4_theMediaPlayerNotificationsAndErrorReasonsAreNamedAsInTable13_2_5() {
         val events = MediaPlayerNotificationEvents::class.java.declaredFields.filter { it.type == String::class.java }.map { it.get(null) as String }
         assertEquals(
             setOf(
@@ -214,7 +214,7 @@ class SessionHandlerApiConstantsUnitTest {
     // The payload of the notification message is named as the specification names it: table 13.2.6-3 for the transport connection status, table
     // 13.2.5-1 for the rest
     @Test
-    fun case_4cab501c778e_90dd7e47ac56_thePayloadOfTheMediaPlayerNotificationIsNamedAsInTheSpecification() {
+    fun case_4cab501c778e_90dd7e47ac56_fbf33b7a4eb4_thePayloadOfTheMediaPlayerNotificationIsNamedAsInTheSpecification() {
         assertEquals("componentIds", SessionHandlerBundleKeys.COMPONENT_IDS)
         assertEquals("transportProtocol", SessionHandlerBundleKeys.TRANSPORT_PROTOCOL)
         assertEquals("numberOfActivePaths", SessionHandlerBundleKeys.NUMBER_OF_ACTIVE_PATHS)

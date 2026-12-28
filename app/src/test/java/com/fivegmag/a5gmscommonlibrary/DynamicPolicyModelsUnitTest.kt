@@ -17,7 +17,7 @@ class DynamicPolicyModelsUnitTest {
 
     // TS 26.510 V19.2.0 table 9.3.3.1-1: the read-only properties are present in a response
     @Test
-    fun readsADynamicPolicyResponse() {
+    fun case_a7adcab26e7d_readsADynamicPolicyResponse() {
         val json = """{"dynamicPolicyId":"d1","provisioningSessionId":"ps1","sessionId":"s1","policyTemplateId":"pt1",
             "applicationFlowBindings":[{"componentReference":"video","applicationFlowDescription":{"filterMethod":"5_TUPLE",
             "packetFilter":{"direction":"DOWNLINK","sourceAddress":{"ipv4Addr":"10.0.0.2"},"destinationAddress":{"ipv4Addr":"192.0.2.1"},
@@ -38,7 +38,7 @@ class DynamicPolicyModelsUnitTest {
 
     // The properties that the Media AF owns are left out of a request: null properties are not written by Gson
     @Test
-    fun aRequestLeavesOutWhatTheMediaAfOwns() {
+    fun case_a7adcab26e7d_aRequestLeavesOutWhatTheMediaAfOwns() {
         val request = DynamicPolicy("s1", "pt1", arrayListOf())
         val written = gson.toJson(request)
         assertFalse(written.contains("dynamicPolicyId"))
