@@ -80,4 +80,12 @@ class EdgeApplicationClientApiUnitTest {
     fun case_81b5b6e028a0_thePreferredEcspListOfASubscriptionUpdateHasItsOwnKey() {
         assertEquals("preferredEcspList", EdgeApplicationClientBundleKeys.PREFERRED_ECSP_LIST)
     }
+
+    // table 8.14.3.12-1: an EEC services subscription that requires the EAS dynamic information service has a list of EAS dynamic information filters
+    // (the filters of table 8.5.3.4-2), and table 8.14.3.14-1: a notification that relates to EAS dynamic information has its own list of EAS profiles
+    @Test
+    fun case_81b5b6e028a0_theEasDynamicInformationFiltersAndProfilesHaveTheirOwnKeys() {
+        assertEquals("easDynamicInformationFilters", EdgeApplicationClientBundleKeys.EAS_DYNAMIC_INFORMATION_FILTERS)
+        assertEquals("easDynamicInformationProfiles", EdgeApplicationClientBundleKeys.EAS_DYNAMIC_INFORMATION_PROFILES)
+    }
 }

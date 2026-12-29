@@ -95,6 +95,15 @@ object EdgeApplicationClientBundleKeys {
     // a notification that has it relates to EAS discovery
     const val EAS_PROFILES = "easProfiles"
 
+    // the list of EAS dynamic information filters of the EAS dynamic information service, in the EEC services subscription request (table 8.14.3.12-1)
+    // and in the update request (table 8.14.3.15-1): the JSON array of EasDynamicInfoFilterData of TS 24.558, one per EAS (its identifier is the one
+    // required attribute, which the OpenAPI file names eecId), a string
+    const val EAS_DYNAMIC_INFORMATION_FILTERS = "easDynamicInformationFilters"
+
+    // the list of EAS profiles of a notification that relates to EAS dynamic information (table 8.14.3.14-1): the JSON array of DiscoveredEas of
+    // TS 24.558 (eas and lifeTime), a string; the notification of EAS discovery has its list under EAS_PROFILES
+    const val EAS_DYNAMIC_INFORMATION_PROFILES = "easDynamicInformationProfiles"
+
     // the preferred ECSP list of an EEC services subscription update request (table 8.14.3.15-1): the identifiers of the ECSPs, strings; the
     // subscription request has it in its AC profile (prefEcsps)
     const val PREFERRED_ECSP_LIST = "preferredEcspList"
