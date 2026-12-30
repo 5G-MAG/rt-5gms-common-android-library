@@ -37,7 +37,7 @@ class Utils {
         val date = Date(timestampInMillis)
 
         // Create a SimpleDateFormat object to format the date
-        val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.ROOT)
         dateFormat.timeZone = TimeZone.getTimeZone("UTC")
 
         // Format the date to xs:datetime string
