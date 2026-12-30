@@ -15,11 +15,15 @@ import com.fivegmag.a5gmscommonlibrary.models.EndpointAddress
 import com.fivegmag.a5gmscommonlibrary.models.HostInfo
 import java.text.SimpleDateFormat
 import java.time.Duration
+import java.util.Collections
 import java.util.Date
 import java.util.Random
 import java.util.TimeZone
 import okhttp3.Headers
 import java.io.InputStream
+import java.net.Inet4Address
+import java.net.Inet6Address
+import java.net.InetAddress
 import java.net.NetworkInterface
 import java.net.URL
 import java.time.Instant
@@ -126,23 +130,29 @@ class Utils {
     }
 
     fun getIpAddress(ipVer: Int): String? {
-        val interfaces = NetworkInterface.getNetworkInterfaces()
+        val addresses = ArrayList<InetAddress>()
+        val interfaces = NetworkInterface.getNetworkInterfaces() ?: return null
         while (interfaces.hasMoreElements()) {
-            val networkInterface = interfaces.nextElement()
-            val addresses = networkInterface.inetAddresses
-            while (addresses.hasMoreElements()) {
-                val address = addresses.nextElement()
-                if (!address.isLoopbackAddress && address.isSiteLocalAddress) {
-                    if ((ipVer == 4 && address?.hostAddress?.contains(".") == true) ||
-                        (ipVer == 6 && address?.hostAddress?.contains(":") == true)
-                    ) {
-                        return address.hostAddress
-                    }
-                }
-            }
+            addresses.addAll(Collections.list(interfaces.nextElement().inetAddresses))
         }
 
-        return null
+        return pickIpAddress(ipVer, addresses)
+    }
+
+    /**
+     * The textual IP address of the given version that the client reports as its endpoint address: the first address of a private network
+     * (site local) if there is one, else the first global address (a public or carrier-grade IPv4 address, or a global IPv6 address, as a
+     * mobile network gives them). The loopback, link-local, multicast and unspecified addresses are never chosen. The scope of an
+     * address is left out.
+     */
+    fun pickIpAddress(ipVer: Int, addresses: List<InetAddress>): String? {
+        val ofVersion = addresses.filter {
+            !it.isLoopbackAddress && !it.isLinkLocalAddress && !it.isMulticastAddress && !it.isAnyLocalAddress &&
+                    ((ipVer == 4 && it is Inet4Address) || (ipVer == 6 && it is Inet6Address))
+        }
+        val address = ofVersion.firstOrNull { it.isSiteLocalAddress } ?: ofVersion.firstOrNull()
+
+        return address?.hostAddress?.substringBefore('%')
     }
 
     fun getHostInfo(urlString: String): HostInfo? {
