@@ -162,11 +162,8 @@ class Utils {
                 return HostInfo(HostInfoTypes.IP_V6, host)
             }
 
-            // Remove leading "www." from the domain
-            val domain = if (host.startsWith("www.")) host.substring(4) else host
-
-            // Assume it's a domain name
-            return HostInfo(HostInfoTypes.DOMAIN_NAME, domain)
+            // A name is taken as the URL gives it: www.example.com and example.com are different host names
+            return HostInfo(HostInfoTypes.DOMAIN_NAME, host)
         } catch (e: Exception) {
             return null
         }
