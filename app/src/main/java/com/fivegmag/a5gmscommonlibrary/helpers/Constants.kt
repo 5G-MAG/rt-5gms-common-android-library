@@ -235,6 +235,15 @@ object SessionHandlerMessageTypes {
     // sent; the bundle has CONSUMPTION_REPORTING_ENABLED (the default, when no message was sent, is true) and applies to every media delivery session of
     // the sender, present and future.
     const val SET_CONSUMPTION_REPORTING_PREFERENCES = 54
+
+    // The Media Session Handler queries the status of the Media Player at reference point M11d (TS 26.512 clause 12.2.1, item 1; the information is that of
+    // table 13.2.6-1 of clause 13.2.6). Clause 13.1 leaves the language binding to the implementation, so the messages are an implementation choice (the
+    // specification is silent): the request has the media delivery session identifier, in PLAYER_STATUS_ITEMS the names of the items that it asks for (PlayerStatusItems;
+    // none asks for all of them) and, for the items that take one, MEDIA_TYPE. The reply is the message of the same name with _REPLY: the media delivery session
+    // identifier, SUCCEEDED, and, when it is not true, ERROR_REASON; when it is, the items in PLAYER_STATUS as a Bundle, by name, and in PLAYER_STATUS_UNAVAILABLE_ITEMS
+    // the names that were asked for and for which the Media Player has no value.
+    const val GET_PLAYER_STATUS = 55
+    const val GET_PLAYER_STATUS_REPLY = 56
 }
 
 // The values of DELIVERY_NETWORK_PREFERENCE of SET_DELIVERY_NETWORK_PREFERENCE: AUTOMATIC (the default) takes the content from the MBS User Service whenever the
@@ -378,6 +387,11 @@ object SessionHandlerBundleKeys {
     const val COMPONENT_IDS = "componentIds"
     const val TRANSPORT_PROTOCOL = "transportProtocol"
     const val NUMBER_OF_ACTIVE_PATHS = "numberOfActivePaths"
+
+    // GET_PLAYER_STATUS: the names of the status items asked for; GET_PLAYER_STATUS_REPLY: the items (a Bundle) and the names without a value
+    const val PLAYER_STATUS_ITEMS = "playerStatusItems"
+    const val PLAYER_STATUS = "playerStatus"
+    const val PLAYER_STATUS_UNAVAILABLE_ITEMS = "playerStatusUnavailableItems"
 }
 
 // The source of a bit rate recommendation (table 11.4.2-2): this Media Session Handler obtains it from the Media AF; the UE modem is the other source
