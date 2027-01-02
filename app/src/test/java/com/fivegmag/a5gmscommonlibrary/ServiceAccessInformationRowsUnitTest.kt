@@ -4,6 +4,7 @@ import com.fivegmag.a5gmscommonlibrary.helpers.CmcdSchemes
 import com.fivegmag.a5gmscommonlibrary.helpers.MetricReportingSchemes
 import com.fivegmag.a5gmscommonlibrary.models.ServiceAccessInformation
 import com.google.gson.Gson
+import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -71,19 +72,27 @@ class ServiceAccessInformationRowsUnitTest {
         assertEquals(listOf(listOf("urn:mpeg:dash:profile:cmaf:2019"), listOf("urn:mpeg:dash:profile:isoff-live:2011"), null), entryPoints.map { it.profiles })
     }
 
-    // Clause 4.10 of TS 26.512: multiple alternative entry points of the same media streaming service may be provided
+    // Clause 4.10 of TS 26.512: multiple alternative entry points of the same media streaming service may be provided. The Service Access Information
+    // carries them as the list entryPoints (table 9.2.3.1-1 of TS 26.510): all of them are read with their fields, in the order given, and are
+    // written back whole (a field that the model drops makes the written body differ from the body that was read).
     @Test
     fun case_5784bd764bdb_severalAlternativeEntryPointsOfOneServiceAreAllKept() {
-        val sai = sai(
-            """{$head,"streamingAccess":{"entryPoints":[
-              {"locator":"https://m4.example/a.mpd","contentType":"application/dash+xml"},
+        val streamingAccess = """{"entryPoints":[
+              {"locator":"https://m4.example/a.mpd","contentType":"application/dash+xml","profiles":["urn:mpeg:dash:profile:isoff-live:2011"]},
               {"locator":"https://m4.example/a.m3u8","contentType":"application/vnd.apple.mpegurl"},
-              {"locator":"https://m4-alt.example/a.mpd","contentType":"application/dash+xml"}]}}"""
-        )
+              {"locator":"https://m4-alt.example/a.mpd","contentType":"application/dash+xml","profiles":["urn:mpeg:dash:profile:cmaf:2019","urn:mpeg:dash:profile:isoff-live:2011"]}]}"""
+        val sai = sai("""{$head,"streamingAccess":$streamingAccess}""")
         val entryPoints = sai.streamingAccess!!.entryPoints!!
         assertEquals(3, entryPoints.size)
-        assertEquals(3, entryPoints.map { it.locator }.toSet().size)
-        assertEquals(3, gson.toJsonTree(sai).asJsonObject.getAsJsonObject("streamingAccess").getAsJsonArray("entryPoints").size())
+        assertEquals(listOf("https://m4.example/a.mpd", "https://m4.example/a.m3u8", "https://m4-alt.example/a.mpd"), entryPoints.map { it.locator })
+        assertEquals(listOf("application/dash+xml", "application/vnd.apple.mpegurl", "application/dash+xml"), entryPoints.map { it.contentType })
+        assertEquals(
+            listOf(listOf("urn:mpeg:dash:profile:isoff-live:2011"), null, listOf("urn:mpeg:dash:profile:cmaf:2019", "urn:mpeg:dash:profile:isoff-live:2011")),
+            entryPoints.map { it.profiles }
+        )
+        val written = gson.toJsonTree(sai).asJsonObject.getAsJsonObject("streamingAccess")
+        assertEquals(3, written.getAsJsonArray("entryPoints").size())
+        assertEquals(JsonParser.parseString(streamingAccess), written)
     }
 
     private val configurations = """{$head,"locationReporting":true,
